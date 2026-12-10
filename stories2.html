@@ -46,6 +46,45 @@
             box-shadow: 0 0 0 2px #c74097;
         }
 
+        /* Subtle year + genre metadata strip inside each card */
+        .card-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 0.3rem;
+            margin: 0.35rem 0 0.65rem;
+            font-family: 'Roboto', sans-serif;
+            font-size: 0.75rem;
+            line-height: 1.2;
+            color: #666666;
+        }
+
+        .card-year-tag {
+            font-weight: 700;
+            color: #555555;
+        }
+
+        .card-meta-sep {
+            opacity: 0.55;
+        }
+
+        .card-genre-tag {
+            background: none;
+            border: 1px solid rgba(199, 64, 151, 0.35);
+            border-radius: 999px;
+            padding: 0.12rem 0.48rem;
+            font: inherit;
+            color: #c74097;
+            cursor: pointer;
+            transition: background-color 0.12s ease, border-color 0.12s ease;
+        }
+
+        .card-genre-tag:hover {
+            background-color: #fdf6fa;
+            border-color: #c74097;
+        }
+
         .story-card.is-hidden,
         .year-header.is-hidden,
         .fiction.is-hidden {
@@ -66,14 +105,14 @@
     </nav>
     <h1>Short Stories</h1>
     <p class="bio">Browse Dan's published short fiction below, or <a href="index.html#newsletter" class="story-link">get updates whenever a new story is published</a>.</p>
-    <br>
+    <p class="bio">Not sure where to start? Check out <a href="https://kaleidotrope.net/winter-2026/take-flight-by-dan-peacock/" class="story-link">"Take Flight"</a> for family-centred climate fiction, <a href="https://www.thedreadmachine.com/generation/" class="story-link">"Generation"</a> for dark, near-future sci-fi, or <a href="https://www.castofwonders.org/2024/04/cast-of-wonders-583-the-cat-that-worked-from-home/" class="story-link">"The Cat That Worked From Home"</a> for business cats doing business.</p>
 </div>
 
 <div class="genre-filter-bar" role="group" aria-label="Filter stories by genre">
     <button type="button" class="nav-button genre-btn is-active" data-filter="all" aria-pressed="true">All</button>
     <button type="button" class="nav-button genre-btn" data-filter="featured" aria-pressed="false">Featured</button>
     <button type="button" class="nav-button genre-btn" data-filter="sci-fi" aria-pressed="false">Sci-Fi</button>
-    <button type="button" class="nav-button genre-btn" data-filter="climate" aria-pressed="false">Climate Fiction</button>
+    <button type="button" class="nav-button genre-btn" data-filter="climate-fiction" aria-pressed="false">Climate Fiction</button>
     <button type="button" class="nav-button genre-btn" data-filter="fantasy" aria-pressed="false">Fantasy</button>
     <button type="button" class="nav-button genre-btn" data-filter="horror" aria-pressed="false">Horror</button>
     <button type="button" class="nav-button genre-btn" data-filter="comedy" aria-pressed="false">Comedy</button>
@@ -118,7 +157,7 @@
         </div>
     </div>
 
-    <div class="story-card" data-genres="horror comedy">
+    <div class="story-card" data-genres="fantasy horror comedy">
         <img src="forsale.jpg">
         <br>
         <h2>For Sale: Ultradimensional Artifact, Barely Cursed</h2>
@@ -145,7 +184,7 @@
         </div>
     </div>
 
-    <div class="story-card" data-genres="sci-fi climate">
+    <div class="story-card" data-genres="sci-fi climate-fiction">
         <img src="Icebreakers.png">
         <br>
         <h2>Icebreakers</h2>
@@ -167,7 +206,7 @@
         </div>
     </div>
 
-    <div class="story-card" data-genres="sci-fi horror">
+    <div class="story-card" data-genres="sci-fi">
         <img src="sarcophagus.jpg">
         <br>
         <h2>Sarcophagus</h2>
@@ -189,7 +228,7 @@
         </div>
     </div>
 
-    <div class="story-card" data-genres="sci-fi climate featured">
+    <div class="story-card" data-genres="climate-fiction featured">
         <img src="flight.jpg">
         <br>
         <h2>Take Flight</h2>
@@ -228,7 +267,7 @@
         </div>
     </div>
 
-    <div class="story-card" data-genres="horror comedy">
+    <div class="story-card" data-genres="fantasy horror comedy">
         <img src="eldritch.jpg">
         <br>
         <h2>It’s Not You, Or The Eldritch Entities Wiping Out San Francisco, It’s Me</h2>
@@ -299,7 +338,7 @@
         </div>
     </div>
 
-    <div class="story-card" data-genres="sci-fi featured">
+    <div class="story-card" data-genres="sci-fi climate-fiction featured">
         <img src="generation.jpg">
         <br>
         <h2>Generation</h2>
@@ -326,7 +365,7 @@
 <h2 class="year-header">2023</h2>
 <div class="fiction">
 
-    <div class="story-card" data-genres="sci-fi comedy">
+    <div class="story-card" data-genres="sci-fi">
         <img style='border:1px solid #c74097' src="italic.jpg" />
         <br>
         <h2>Italic & Bold</h2>
@@ -337,7 +376,7 @@
         </div>
     </div>
 
-    <div class="story-card" data-genres="fantasy">
+    <div class="story-card" data-genres="horror">
         <img src="bound.jpg">
         <br>
         <h2>Bound</h2>
@@ -348,7 +387,7 @@
         </div>
     </div>
 
-    <div class="story-card" data-genres="climate sci-fi">
+    <div class="story-card" data-genres="climate-fiction">
         <img src="virologist.jpg">
         <br>
         <h2>The Smiling Virologist</h2>
@@ -359,7 +398,7 @@
         </div>
     </div>
 
-    <div class="story-card" data-genres="sci-fi climate">
+    <div class="story-card" data-genres="sci-fi climate-fiction">
         <img src="Eternity.jpg">
         <br>
         <h2>Eternity Park</h2>
@@ -381,7 +420,7 @@
         </div>
     </div>
 
-    <div class="story-card" data-genres="climate sci-fi">
+    <div class="story-card" data-genres="climate-fiction">
         <img src="worlds.jpg">
         <br>
         <h2>For All The Worlds You'll Make</h2>
@@ -403,7 +442,7 @@
         </div>
     </div>
 
-    <div class="story-card" data-genres="sci-fi">
+    <div class="story-card" data-genres="sci-fi climate-fiction">
         <img src="tidallock.jpg">
         <br>
         <h2>The Tidal Lock</h2>
@@ -430,11 +469,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!buttons.length || !cards.length || !unifiedContainer) return;
 
-  const validFilters = new Set(buttons.map((btn) => btn.dataset.filter));
-  const originalLocations = cards.map((card) => ({
-    card,
-    parent: card.parentElement
-  }));
+  const labelMap = Object.fromEntries(
+    buttons.map((btn) => [btn.dataset.filter, btn.textContent.trim()])
+  );
+  const validFilters = new Set(Object.keys(labelMap));
+
+  const originalLocations = cards.map((card) => {
+    const parent = card.parentElement;
+    const prevHeading = parent.previousElementSibling;
+    const year = prevHeading && prevHeading.classList.contains('year-header')
+      ? prevHeading.textContent.trim()
+      : '';
+    return { card, parent, year };
+  });
 
   function applyFilter(selected, updateUrl = true) {
     const filter = validFilters.has(selected) ? selected : 'all';
@@ -476,6 +523,45 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Inject subtle year + genre pills below each card's title
+  originalLocations.forEach(({ card, year }) => {
+    const titleEl = card.querySelector('h2');
+    const genres = (card.dataset.genres || '')
+      .trim()
+      .split(/\s+/)
+      .filter((g) => g && g !== 'featured' && labelMap[g]);
+
+    if (!titleEl || (!year && !genres.length)) return;
+
+    const meta = document.createElement('div');
+    meta.className = 'card-meta';
+
+    if (year) {
+      const yearSpan = document.createElement('span');
+      yearSpan.className = 'card-year-tag';
+      yearSpan.textContent = year;
+      meta.appendChild(yearSpan);
+    }
+
+    genres.forEach((genre) => {
+      if (meta.childNodes.length) {
+        const sep = document.createElement('span');
+        sep.className = 'card-meta-sep';
+        sep.textContent = '·';
+        meta.appendChild(sep);
+      }
+
+      const tagBtn = document.createElement('button');
+      tagBtn.type = 'button';
+      tagBtn.className = 'card-genre-tag';
+      tagBtn.textContent = labelMap[genre];
+      tagBtn.addEventListener('click', () => applyFilter(genre, true));
+      meta.appendChild(tagBtn);
+    });
+
+    titleEl.insertAdjacentElement('afterend', meta);
+  });
+
   buttons.forEach((button) => {
     button.addEventListener('click', (event) => {
       event.preventDefault();
@@ -483,7 +569,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Handle browser Back/Forward buttons and direct hash links
   function syncFromHash() {
     const hashFilter = window.location.hash.replace(/^#/, '').toLowerCase();
     applyFilter(hashFilter || 'all', false);
@@ -492,7 +577,6 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('popstate', syncFromHash);
   window.addEventListener('hashchange', syncFromHash);
 
-  // Apply initial filter if page opened with a URL like /stories#cats
   if (window.location.hash) {
     syncFromHash();
   }
