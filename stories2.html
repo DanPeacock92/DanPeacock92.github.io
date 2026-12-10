@@ -19,31 +19,17 @@
             padding: 0 1rem;
         }
 
-        .genre-btn.button {
-            font-family: 'Roboto', sans-serif;
-            font-size: 0.85rem;
-            font-weight: 700;
-            line-height: 1.2;
-            padding: 0.45rem 0.85rem;
-            margin: 0;
-            width: auto;
+        .genre-btn.nav-button {
+            font: inherit;
+            cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            cursor: pointer;
-            opacity: 0.85;
-            transition: opacity 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
         }
 
-        .genre-btn.button:hover {
-            opacity: 1;
-            transform: translateY(-1px);
-        }
-
-        .genre-btn.button.is-active {
+        .genre-btn.nav-button.is-active {
             opacity: 1;
             box-shadow: 0 0 0 2px currentColor;
-            transform: translateY(-1px);
         }
 
         .story-card.is-hidden,
@@ -70,12 +56,13 @@
 </div>
 
 <div class="genre-filter-bar" role="group" aria-label="Filter stories by genre">
-    <button type="button" class="button read genre-btn is-active" data-filter="all" aria-pressed="true">All</button>
-    <button type="button" class="button read genre-btn" data-filter="sci-fi" aria-pressed="false">Sci-Fi</button>
-    <button type="button" class="button read genre-btn" data-filter="climate-fiction" aria-pressed="false">Climate Fiction</button>
-    <button type="button" class="button read genre-btn" data-filter="fantasy-horror" aria-pressed="false">Fantasy/Horror</button>
-    <button type="button" class="button read genre-btn" data-filter="comedy" aria-pressed="false">Comedy</button>
-    <button type="button" class="button read genre-btn" data-filter="cats" aria-pressed="false">Cats</button>
+    <button type="button" class="nav-button genre-btn is-active" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="nav-button genre-btn" data-filter="featured" aria-pressed="false">Featured</button>
+    <button type="button" class="nav-button genre-btn" data-filter="sci-fi" aria-pressed="false">Sci-Fi</button>
+    <button type="button" class="nav-button genre-btn" data-filter="climate-fiction" aria-pressed="false">Climate Fiction</button>
+    <button type="button" class="nav-button genre-btn" data-filter="fantasy-horror" aria-pressed="false">Fantasy/Horror</button>
+    <button type="button" class="nav-button genre-btn" data-filter="comedy" aria-pressed="false">Comedy</button>
+    <button type="button" class="nav-button genre-btn" data-filter="cats" aria-pressed="false">Cats</button>
 </div>
 
 <h2 class="year-header">2027</h2>
@@ -187,7 +174,7 @@
         </div>
     </div>
 
-    <div class="story-card" data-genres="climate-fiction">
+    <div class="story-card" data-genres="climate-fiction featured">
         <img src="flight.jpg">
         <br>
         <h2>Take Flight</h2>
@@ -286,7 +273,7 @@
         </div>
     </div>
 
-    <div class="story-card" data-genres="comedy cats">
+    <div class="story-card" data-genres="comedy cats featured">
         <img src="cat.jpg">
         <br>
         <h2>The Cat That Worked From Home</h2>
@@ -297,7 +284,7 @@
         </div>
     </div>
 
-    <div class="story-card" data-genres="sci-fi climate-fiction">
+    <div class="story-card" data-genres="sci-fi climate-fiction featured">
         <img src="generation.jpg">
         <br>
         <h2>Generation</h2>
