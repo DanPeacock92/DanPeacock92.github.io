@@ -422,7 +422,7 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-  const buttons = document.querySelectorAll('.genre-filter-bar .genre-btn');
+  const buttons = Array.from(document.querySelectorAll('.genre-filter-bar .genre-btn'));
   const yearHeaders = document.querySelectorAll('.year-header');
   const sections = Array.from(document.querySelectorAll('.fiction'));
   const cards = Array.from(document.querySelectorAll('.story-card'));
@@ -430,16 +430,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!buttons.length || !cards.length || !unifiedContainer) return;
 
+  const validFilters = new Set(buttons.map((btn) => btn.dataset.filter));
   const originalLocations = cards.map((card) => ({
     card,
     parent: card.parentElement
   }));
 
-  function applyFilter(selected) {
-    const isAll = selected === 'all';
+  function applyFilter(selected, updateUrl = true) {
+    const filter = validFilters.has(selected) ? selected : 'all';
+    const isAll = filter === 'all';
 
     buttons.forEach((btn) => {
-      const active = btn.dataset.filter === selected;
+      const active = btn.dataset.filter === filter;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', String(active));
     });
@@ -460,19 +462,40 @@ document.addEventListener('DOMContentLoaded', () => {
 
       originalLocations.forEach(({ card }) => {
         const genres = (card.dataset.genres || '').trim().split(/\s+/);
-        const matches = genres.includes(selected);
+        const matches = genres.includes(filter);
         card.classList.toggle('is-hidden', !matches);
         unifiedContainer.appendChild(card);
       });
+    }
+
+    if (updateUrl) {
+      const newUrl = isAll
+        ? window.location.pathname + window.location.search
+        : `${window.location.pathname}${window.location.search}#${filter}`;
+      history.pushState({ filter }, '', newUrl);
     }
   }
 
   buttons.forEach((button) => {
     button.addEventListener('click', (event) => {
       event.preventDefault();
-      applyFilter(button.dataset.filter);
+      applyFilter(button.dataset.filter, true);
     });
   });
+
+  // Handle browser Back/Forward buttons and direct hash links
+  function syncFromHash() {
+    const hashFilter = window.location.hash.replace(/^#/, '').toLowerCase();
+    applyFilter(hashFilter || 'all', false);
+  }
+
+  window.addEventListener('popstate', syncFromHash);
+  window.addEventListener('hashchange', syncFromHash);
+
+  // Apply initial filter if page opened with a URL like /stories#cats
+  if (window.location.hash) {
+    syncFromHash();
+  }
 });
 </script>
 
