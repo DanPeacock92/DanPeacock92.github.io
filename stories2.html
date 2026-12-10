@@ -14,29 +14,34 @@
             justify-content: center;
             align-items: center;
             gap: 0.5rem;
-            max-width: 960px;
+            width: 100%;
+            max-width: 800px;
+            box-sizing: border-box;
             margin: 1.5rem auto 2.25rem;
             padding: 0 1rem;
         }
 
         .genre-btn.nav-button {
             background-color: #ffffff;
-            color: #111111;
+            color: #c74097;
             font: inherit;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            max-width: 100%;
+            box-sizing: border-box;
         }
 
         .genre-btn.nav-button:hover {
-            background-color: #f4f4f4;
+            background-color: #fdf6fa;
+            color: #c74097;
         }
 
         .genre-btn.nav-button.is-active {
             background-color: #ffffff;
-            color: #111111;
-            box-shadow: 0 0 0 2px currentColor;
+            color: #c74097;
+            box-shadow: 0 0 0 2px #c74097;
         }
 
         .story-card.is-hidden,
@@ -389,89 +394,3 @@
         <img src="citation2.jpeg">
         <br>
         <h2>They Came From Outer Space [Citation Needed]</h2>
-        <p class="description">Alien invaders are wiping out civilisation, but Wikipedia still needs updating...</p>
-        <br>
-        <div class="buttons">
-            <a href="https://www.thedreadmachine.com/they-came-from-outer-space-citation-needed/" class="button read">Read online in The Dread Machine</a>
-        </div>
-    </div>
-
-    <div class="story-card" data-genres="sci-fi climate-fiction">
-        <img src="tidallock.jpg">
-        <br>
-        <h2>The Tidal Lock</h2>
-        <p class="description">After Earth stops turning, a water courier's truck breaks down in an inhospitable desert.</p>
-        <p><em>Originally published in Interstellar Fiction</em></p>
-        <br>
-        <div class="buttons">
-            <a href="https://ethereamagazine.com/product/etherea-magazine-16/" class="button buy">Buy from Etherea</a>
-        </div>
-    </div>
-
-</div>
-
-<br>
-<br>
-
-<script>
-(() => {
-  const buttons = document.querySelectorAll('.genre-filter-bar .genre-btn');
-  const yearHeaders = document.querySelectorAll('.year-header');
-  const sections = Array.from(document.querySelectorAll('.fiction'));
-  const cards = Array.from(document.querySelectorAll('.story-card'));
-  const unifiedContainer = sections[0];
-
-  const originalLocations = cards.map((card) => ({
-    card,
-    parent: card.parentElement
-  }));
-
-  buttons.forEach((button) => {
-    const filter = button.dataset.filter;
-    const baseLabel = button.textContent.trim();
-    const count = filter === 'all'
-      ? cards.length
-      : cards.filter((card) => (card.dataset.genres || '').split(/\s+/).includes(filter)).length;
-
-    button.textContent = `${baseLabel} (${count})`;
-  });
-
-  buttons.forEach((button) => {
-    button.addEventListener('click', () => {
-      const selected = button.dataset.filter;
-      const isAll = selected === 'all';
-
-      buttons.forEach((btn) => {
-        const active = btn === button;
-        btn.classList.toggle('is-active', active);
-        btn.setAttribute('aria-pressed', String(active));
-      });
-
-      if (isAll) {
-        yearHeaders.forEach((header) => header.classList.remove('is-hidden'));
-        sections.forEach((section) => section.classList.remove('is-hidden'));
-
-        originalLocations.forEach(({ card, parent }) => {
-          card.classList.remove('is-hidden');
-          parent.appendChild(card);
-        });
-      } else {
-        yearHeaders.forEach((header) => header.classList.add('is-hidden'));
-        sections.forEach((section, index) => {
-          section.classList.toggle('is-hidden', index !== 0);
-        });
-
-        originalLocations.forEach(({ card }) => {
-          const genres = (card.dataset.genres || '').split(/\s+/);
-          const matches = genres.includes(selected);
-          card.classList.toggle('is-hidden', !matches);
-          unifiedContainer.appendChild(card);
-        });
-      }
-    });
-  });
-})();
-</script>
-
-</body>
-</html>
