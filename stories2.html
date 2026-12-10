@@ -9,13 +9,15 @@
     <link rel="stylesheet" href="style.css">
     <style>
         .genre-filter-bar {
+            position: relative;
+            z-index: 2;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.45rem;
             width: 100%;
-            max-width: 800px;
+            max-width: 920px;
             box-sizing: border-box;
             margin: 1.5rem auto 2.25rem;
             padding: 0 1rem;
@@ -25,11 +27,11 @@
             background-color: #ffffff;
             color: #c74097;
             font: inherit;
+            white-space: nowrap;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            max-width: 100%;
             box-sizing: border-box;
         }
 
@@ -394,3 +396,85 @@
         <img src="citation2.jpeg">
         <br>
         <h2>They Came From Outer Space [Citation Needed]</h2>
+        <p class="description">Alien invaders are wiping out civilisation, but Wikipedia still needs updating...</p>
+        <br>
+        <div class="buttons">
+            <a href="https://www.thedreadmachine.com/they-came-from-outer-space-citation-needed/" class="button read">Read online in The Dread Machine</a>
+        </div>
+    </div>
+
+    <div class="story-card" data-genres="sci-fi climate-fiction">
+        <img src="tidallock.jpg">
+        <br>
+        <h2>The Tidal Lock</h2>
+        <p class="description">After Earth stops turning, a water courier's truck breaks down in an inhospitable desert.</p>
+        <p><em>Originally published in Interstellar Fiction</em></p>
+        <br>
+        <div class="buttons">
+            <a href="https://ethereamagazine.com/product/etherea-magazine-16/" class="button buy">Buy from Etherea</a>
+        </div>
+    </div>
+
+</div>
+
+<br>
+<br>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const buttons = document.querySelectorAll('.genre-filter-bar .genre-btn');
+  const yearHeaders = document.querySelectorAll('.year-header');
+  const sections = Array.from(document.querySelectorAll('.fiction'));
+  const cards = Array.from(document.querySelectorAll('.story-card'));
+  const unifiedContainer = sections[0];
+
+  if (!buttons.length || !cards.length || !unifiedContainer) return;
+
+  const originalLocations = cards.map((card) => ({
+    card,
+    parent: card.parentElement
+  }));
+
+  function applyFilter(selected) {
+    const isAll = selected === 'all';
+
+    buttons.forEach((btn) => {
+      const active = btn.dataset.filter === selected;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+
+    if (isAll) {
+      yearHeaders.forEach((header) => header.classList.remove('is-hidden'));
+      sections.forEach((section) => section.classList.remove('is-hidden'));
+
+      originalLocations.forEach(({ card, parent }) => {
+        card.classList.remove('is-hidden');
+        parent.appendChild(card);
+      });
+    } else {
+      yearHeaders.forEach((header) => header.classList.add('is-hidden'));
+      sections.forEach((section, index) => {
+        section.classList.toggle('is-hidden', index !== 0);
+      });
+
+      originalLocations.forEach(({ card }) => {
+        const genres = (card.dataset.genres || '').trim().split(/\s+/);
+        const matches = genres.includes(selected);
+        card.classList.toggle('is-hidden', !matches);
+        unifiedContainer.appendChild(card);
+      });
+    }
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      applyFilter(button.dataset.filter);
+    });
+  });
+});
+</script>
+
+</body>
+</html>
