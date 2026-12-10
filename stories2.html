@@ -14,12 +14,14 @@
             justify-content: center;
             align-items: center;
             gap: 0.5rem;
-            max-width: 900px;
+            max-width: 960px;
             margin: 1.5rem auto 2.25rem;
             padding: 0 1rem;
         }
 
         .genre-btn.nav-button {
+            background-color: #ffffff;
+            color: #111111;
             font: inherit;
             cursor: pointer;
             display: inline-flex;
@@ -27,8 +29,13 @@
             justify-content: center;
         }
 
+        .genre-btn.nav-button:hover {
+            background-color: #f4f4f4;
+        }
+
         .genre-btn.nav-button.is-active {
-            opacity: 1;
+            background-color: #ffffff;
+            color: #111111;
             box-shadow: 0 0 0 2px currentColor;
         }
 
@@ -60,7 +67,8 @@
     <button type="button" class="nav-button genre-btn" data-filter="featured" aria-pressed="false">Featured</button>
     <button type="button" class="nav-button genre-btn" data-filter="sci-fi" aria-pressed="false">Sci-Fi</button>
     <button type="button" class="nav-button genre-btn" data-filter="climate-fiction" aria-pressed="false">Climate Fiction</button>
-    <button type="button" class="nav-button genre-btn" data-filter="fantasy-horror" aria-pressed="false">Fantasy/Horror</button>
+    <button type="button" class="nav-button genre-btn" data-filter="fantasy" aria-pressed="false">Fantasy</button>
+    <button type="button" class="nav-button genre-btn" data-filter="horror" aria-pressed="false">Horror</button>
     <button type="button" class="nav-button genre-btn" data-filter="comedy" aria-pressed="false">Comedy</button>
     <button type="button" class="nav-button genre-btn" data-filter="cats" aria-pressed="false">Cats</button>
 </div>
@@ -103,7 +111,7 @@
         </div>
     </div>
 
-    <div class="story-card" data-genres="fantasy-horror comedy">
+    <div class="story-card" data-genres="fantasy horror comedy">
         <img src="forsale.jpg">
         <br>
         <h2>For Sale: Ultradimensional Artifact, Barely Cursed</h2>
@@ -119,7 +127,7 @@
 <h2 class="year-header">2026</h2>
 <div class="fiction">
 
-    <div class="story-card" data-genres="fantasy-horror">
+    <div class="story-card" data-genres="fantasy horror">
         <img src="bone.png">
         <br>
         <h2>Bone-Flowered</h2>
@@ -201,7 +209,7 @@
         </div>
     </div>
 
-    <div class="story-card" data-genres="fantasy-horror comedy">
+    <div class="story-card" data-genres="fantasy comedy">
         <img src="protagonist.jpg">
         <br>
         <h2>What To Do When A Protagonist Visits Your Generic Village</h2>
@@ -213,7 +221,7 @@
         </div>
     </div>
 
-    <div class="story-card" data-genres="fantasy-horror comedy">
+    <div class="story-card" data-genres="fantasy horror comedy">
         <img src="eldritch.jpg">
         <br>
         <h2>It’s Not You, Or The Eldritch Entities Wiping Out San Francisco, It’s Me</h2>
@@ -322,7 +330,7 @@
         </div>
     </div>
 
-    <div class="story-card" data-genres="fantasy-horror">
+    <div class="story-card" data-genres="horror">
         <img src="bound.jpg">
         <br>
         <h2>Bound</h2>
@@ -355,7 +363,7 @@
         </div>
     </div>
 
-    <div class="story-card" data-genres="fantasy-horror">
+    <div class="story-card" data-genres="horror">
         <img src="ice.jpg">
         <br>
         <h2>The Ice Tunnel Closes</h2>
