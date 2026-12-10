@@ -46,13 +46,13 @@
             box-shadow: 0 0 0 2px #c74097;
         }
 
-        /* Plain pink year + genre text inside each card */
+        /* Plain black year + genre text inside each card */
         .card-meta {
             margin: 0.35rem 0 0.65rem;
             font-family: 'Roboto', sans-serif;
-            font-size: 0.8rem;
-            line-height: 1.3;
-            color: #c74097;
+            font-size: 0.9rem;
+            line-height: 1.35;
+            color: #111111;
             text-align: center;
         }
 
@@ -90,8 +90,6 @@
     <button type="button" class="nav-button genre-btn" data-filter="cats" aria-pressed="false">Cats</button>
 </div>
 
-<h2 class="year-header">2027</h2>
-<div class="fiction">
 
     <div class="story-card" data-genres="sci-fi">
         <img src="breathe.jpg">
@@ -138,11 +136,6 @@
             <a href="https://translunartravelerslounge.com/" class="button forthcoming">Coming soon to Translunar Travelers Lounge</a>
         </div>
     </div>
-
-</div>
-
-<h2 class="year-header">2026</h2>
-<div class="fiction">
 
     <div class="story-card" data-genres="fantasy horror">
         <img src="bone.png">
@@ -210,10 +203,6 @@
         </div>
     </div>
 
-</div>
-
-<h2 class="year-header">2025</h2>
-<div class="fiction">
 
     <div class="story-card" data-genres="sci-fi comedy cats">
         <img src="IMG_6180.png">
@@ -282,10 +271,7 @@
         </div>
     </div>
 
-</div>
 
-<h2 class="year-header">2024</h2>
-<div class="fiction">
 
     <div class="story-card" data-genres="sci-fi">
         <img src="ellipsism.jpg">
@@ -330,11 +316,6 @@
             <a href="https://calliope.page.link/Z2HiAjsk9wEShiGM9" class="button buy">Buy in the Calliope Stories app</a>
         </div>
     </div>
-
-</div>
-
-<h2 class="year-header">2023</h2>
-<div class="fiction">
 
     <div class="story-card" data-genres="sci-fi">
         <img style='border:1px solid #c74097' src="italic.jpg" />
@@ -494,7 +475,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Insert plain pink text showing year and genres below each card's title
+  // Insert plain black text showing year and genres below each card's title
   originalLocations.forEach(({ card, year }) => {
     const titleEl = card.querySelector('h2');
     const genreLabels = (card.dataset.genres || '')
