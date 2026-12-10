@@ -46,43 +46,14 @@
             box-shadow: 0 0 0 2px #c74097;
         }
 
-        /* Subtle year + genre metadata strip inside each card */
+        /* Plain pink year + genre text inside each card */
         .card-meta {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            gap: 0.3rem;
             margin: 0.35rem 0 0.65rem;
             font-family: 'Roboto', sans-serif;
-            font-size: 0.75rem;
-            line-height: 1.2;
-            color: #666666;
-        }
-
-        .card-year-tag {
-            font-weight: 700;
-            color: #555555;
-        }
-
-        .card-meta-sep {
-            opacity: 0.55;
-        }
-
-        .card-genre-tag {
-            background: none;
-            border: 1px solid rgba(199, 64, 151, 0.35);
-            border-radius: 999px;
-            padding: 0.12rem 0.48rem;
-            font: inherit;
+            font-size: 0.8rem;
+            line-height: 1.3;
             color: #c74097;
-            cursor: pointer;
-            transition: background-color 0.12s ease, border-color 0.12s ease;
-        }
-
-        .card-genre-tag:hover {
-            background-color: #fdf6fa;
-            border-color: #c74097;
+            text-align: center;
         }
 
         .story-card.is-hidden,
@@ -523,42 +494,21 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  // Inject subtle year + genre pills below each card's title
+  // Insert plain pink text showing year and genres below each card's title
   originalLocations.forEach(({ card, year }) => {
     const titleEl = card.querySelector('h2');
-    const genres = (card.dataset.genres || '')
+    const genreLabels = (card.dataset.genres || '')
       .trim()
       .split(/\s+/)
-      .filter((g) => g && g !== 'featured' && labelMap[g]);
+      .filter((g) => g && g !== 'featured' && labelMap[g])
+      .map((g) => labelMap[g]);
 
-    if (!titleEl || (!year && !genres.length)) return;
+    const parts = [year, ...genreLabels].filter(Boolean);
+    if (!titleEl || !parts.length) return;
 
     const meta = document.createElement('div');
     meta.className = 'card-meta';
-
-    if (year) {
-      const yearSpan = document.createElement('span');
-      yearSpan.className = 'card-year-tag';
-      yearSpan.textContent = year;
-      meta.appendChild(yearSpan);
-    }
-
-    genres.forEach((genre) => {
-      if (meta.childNodes.length) {
-        const sep = document.createElement('span');
-        sep.className = 'card-meta-sep';
-        sep.textContent = '·';
-        meta.appendChild(sep);
-      }
-
-      const tagBtn = document.createElement('button');
-      tagBtn.type = 'button';
-      tagBtn.className = 'card-genre-tag';
-      tagBtn.textContent = labelMap[genre];
-      tagBtn.addEventListener('click', () => applyFilter(genre, true));
-      meta.appendChild(tagBtn);
-    });
-
+    meta.textContent = parts.join(' · ');
     titleEl.insertAdjacentElement('afterend', meta);
   });
 
